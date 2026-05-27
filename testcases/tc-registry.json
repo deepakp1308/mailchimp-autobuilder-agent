@@ -1,0 +1,485 @@
+[
+  {
+    "id": "TC-01",
+    "title": "First-Time Email Creation Path",
+    "category": "Entry & Discovery",
+    "priority": "P0",
+    "complexity": "medium",
+    "estimated_minutes": 15,
+    "builders": ["nuni", "ai"],
+    "description": "Evaluate the discoverability and friction of creating an email for the first time across both builders. Tests whether a new user can find and reach the editor without prior knowledge.",
+    "steps": [
+      "Navigate to Mailchimp home dashboard and click 'Create email'",
+      "Document which builder loads by default and whether an alternative path is visible",
+      "Attempt to reach the NUNI template editor from the dashboard (Content → Email templates → Create from scratch)",
+      "Attempt to reach the AI Chat Editor from the campaign checklist ('Design email')",
+      "Score each path on step count, clarity, and time-to-editor"
+    ],
+    "expected_bugs": ["SE-001", "UB-002"],
+    "heuristics": ["Visibility of system status", "Match between system and real world"],
+    "evaluation_criteria": "Both builders reachable in ≤3 clicks from dashboard with clear labeling; no dead ends or hidden paths."
+  },
+  {
+    "id": "TC-02",
+    "title": "Template-First vs AI-First Path Comparison",
+    "category": "Entry & Discovery",
+    "priority": "P1",
+    "complexity": "medium",
+    "estimated_minutes": 15,
+    "builders": ["nuni", "ai"],
+    "description": "Compare the template-first entry (NUNI via Templates page) with the AI-first entry (campaign checklist → Design email). Measure step count, cognitive load, and path predictability.",
+    "steps": [
+      "Start from Templates page: select a pre-built template, customize, then connect to campaign",
+      "Start from Create email: go through campaign checklist, click 'Design email', land in AI Chat Editor",
+      "Compare step count and time to first editable content for each path",
+      "Document confusion points where the paths diverge or provide no cross-navigation"
+    ],
+    "expected_bugs": ["UB-002", "DA-013"],
+    "heuristics": ["Flexibility and efficiency of use", "Consistency and standards"],
+    "evaluation_criteria": "Both paths reach editable content within similar step counts; clear signposting of which builder the user will enter."
+  },
+  {
+    "id": "TC-03",
+    "title": "SMS Creation Entry Point",
+    "category": "Entry & Discovery",
+    "priority": "P1",
+    "complexity": "simple",
+    "estimated_minutes": 10,
+    "builders": ["nuni", "ai"],
+    "description": "Locate and attempt the SMS creation flow. Verify entry point discoverability and whether the builder supports SMS content alongside email.",
+    "steps": [
+      "Navigate to Mailchimp home and locate SMS creation entry point",
+      "Attempt to create an SMS campaign via the standard flow",
+      "Attempt to request SMS content via the AI Chat Editor prompt",
+      "Document entry friction, missing features, or channel-switch confusion"
+    ],
+    "expected_bugs": ["UB-009"],
+    "heuristics": ["Consistency and standards", "Match between system and real world"],
+    "evaluation_criteria": "SMS entry point discoverable within 2 clicks; SMS builder loads without errors; channel type clearly labeled."
+  },
+  {
+    "id": "TC-04",
+    "title": "Returning User with Draft Recovery",
+    "category": "Entry & Discovery",
+    "priority": "P1",
+    "complexity": "medium",
+    "estimated_minutes": 15,
+    "builders": ["nuni", "ai"],
+    "description": "Create a draft email, navigate away, then return to verify draft state is preserved and the user can resume editing without data loss.",
+    "steps": [
+      "Create a new email with 3–5 blocks of content and save as draft",
+      "Navigate away from the editor to the dashboard or another section",
+      "Return to drafts list and locate the saved draft by name",
+      "Open the draft and verify all content, styling, and configuration is preserved",
+      "Resume editing and confirm undo history or AI conversation thread is intact"
+    ],
+    "expected_bugs": ["UB-008", "SE-002"],
+    "heuristics": ["User control and freedom", "Recognition rather than recall"],
+    "evaluation_criteria": "Draft recoverable from drafts list with all content intact; AI conversation thread labeled and distinguishable; no data loss on re-entry."
+  },
+  {
+    "id": "TC-05",
+    "title": "Complex E-commerce Product Email — 105 blocks",
+    "category": "Content Creation",
+    "priority": "P0",
+    "complexity": "complex",
+    "estimated_minutes": 45,
+    "builders": ["nuni", "ai"],
+    "description": "Replicate the Kate Co top 1% e-commerce email (105 blocks: 25 text, 22 button, 21 product, 24 divider, 6 image caption, 6 image group, 4 image, 2 social, 1 footer, 1 code). Tests builder ceiling for complex real-world emails.",
+    "steps": [
+      "Load the ecommerce-promo persona playbook and begin building in NUNI via drag-and-drop",
+      "Attempt to add 21 product blocks (requires connected e-commerce store)",
+      "Submit the full Kate Co prompt to the AI Chat Editor and evaluate generated output",
+      "Compare NUNI and AI block counts, content fidelity, and layout accuracy",
+      "Document time-to-completion and any blocking failures in each builder"
+    ],
+    "expected_bugs": ["DA-001", "UB-001"],
+    "heuristics": ["Flexibility and efficiency of use", "Error prevention"],
+    "evaluation_criteria": "Builder can produce ≥80% of the target 105 blocks; product blocks render with data; no content-mismatch or wrong-template failures."
+  },
+  {
+    "id": "TC-06",
+    "title": "Multi-Section Newsletter — 98 blocks",
+    "category": "Content Creation",
+    "priority": "P0",
+    "complexity": "complex",
+    "estimated_minutes": 40,
+    "builders": ["nuni", "ai"],
+    "description": "Replicate the Revesby Estate newsletter (98 blocks: 18 text, 18 button, 10 image, 23 divider, 12 boxed text, 5 video, 4 image caption, 2 image card, 8 image group, 1 social, 1 footer). Tests block-type diversity and editorial content.",
+    "steps": [
+      "Load the newsletter persona playbook and begin building in NUNI",
+      "Add 12 boxed text blocks (verify 'Show more' expansion required)",
+      "Add 5 video blocks with external URLs and 8 image group blocks with preset layouts",
+      "Submit the newsletter prompt to the AI Chat Editor and evaluate generated output",
+      "Compare section structure, block diversity, and editorial tone preservation"
+    ],
+    "expected_bugs": ["DA-009", "DA-001"],
+    "heuristics": ["Flexibility and efficiency of use", "Aesthetic and minimalist design"],
+    "evaluation_criteria": "Builder supports all 9 block types used; boxed text and video blocks accessible without excessive friction; newsletter tone preserved in AI output."
+  },
+  {
+    "id": "TC-07",
+    "title": "AI Prompt Fidelity Test",
+    "category": "Content Creation",
+    "priority": "P1",
+    "complexity": "medium",
+    "estimated_minutes": 20,
+    "builders": ["ai"],
+    "description": "Submit a detailed, multi-requirement prompt to the AI Chat Editor and evaluate how accurately the generated email matches the prompt. Measures hallucination, omission, and structural fidelity.",
+    "steps": [
+      "Craft a prompt specifying 5+ distinct requirements (layout sections, tone, CTA text, product count, brand colors)",
+      "Submit the prompt and screenshot the AI strategy panel",
+      "Click 'Generate email' and verify the output matches each requirement",
+      "Score fidelity on a per-requirement basis (met / partially met / missed / hallucinated)"
+    ],
+    "expected_bugs": ["UB-001", "UB-004"],
+    "heuristics": ["Match between system and real world", "Help and documentation"],
+    "evaluation_criteria": "AI generates email matching ≥80% of explicit prompt requirements; no wrong-template loading; strategy panel accurately reflects prompt intent."
+  },
+  {
+    "id": "TC-08",
+    "title": "Brand Kit Application Test",
+    "category": "Content Creation",
+    "priority": "P1",
+    "complexity": "medium",
+    "estimated_minutes": 15,
+    "builders": ["nuni", "ai"],
+    "description": "Configure a brand kit (colors, fonts, logo) and verify both builders apply it consistently to new emails. Tests brand consistency enforcement.",
+    "steps": [
+      "Navigate to Brand Kit settings and configure primary/secondary colors, heading/body fonts, and logo",
+      "Create a new email in NUNI and verify brand kit auto-applies to headings, buttons, and backgrounds",
+      "Create a new email via AI Chat Editor and verify brand colors/fonts in generated output",
+      "Modify brand kit and verify changes propagate to both new and existing drafts"
+    ],
+    "expected_bugs": ["DA-014"],
+    "heuristics": ["Consistency and standards", "Aesthetic and minimalist design"],
+    "evaluation_criteria": "Brand colors and fonts applied by default in both builders; logo auto-inserted in header; no manual override required for basic brand compliance."
+  },
+  {
+    "id": "TC-09",
+    "title": "Iterative Refinement Loop",
+    "category": "Content Creation",
+    "priority": "P1",
+    "complexity": "complex",
+    "estimated_minutes": 25,
+    "builders": ["ai"],
+    "description": "Test the AI Chat Editor's ability to refine an email iteratively. Submit 3+ refinement requests and evaluate whether changes are surgical (block-level) or destructive (full regeneration).",
+    "steps": [
+      "Generate an initial email from a prompt and screenshot the baseline",
+      "Request a specific change ('add a product section after the hero image')",
+      "Request a second change ('change the CTA button text to Shop Now')",
+      "Request a third change ('move the testimonial above the footer')",
+      "Compare each iteration to the previous — score for content drift and surgical precision"
+    ],
+    "expected_bugs": ["UB-007", "UB-001"],
+    "heuristics": ["User control and freedom", "Visibility of system status"],
+    "evaluation_criteria": "Refinement requests apply only the requested change without regenerating unrelated sections; no content drift after 3+ iterations; subject line not overwritten."
+  },
+  {
+    "id": "TC-10",
+    "title": "Content Generation with Merge Tags",
+    "category": "Content Creation",
+    "priority": "P2",
+    "complexity": "medium",
+    "estimated_minutes": 15,
+    "builders": ["nuni", "ai"],
+    "description": "Insert audience merge tags (first name, company, etc.) in both builders and verify they render correctly in preview and test send.",
+    "steps": [
+      "In NUNI, insert merge tags (*|FNAME|*, *|COMPANY|*) into a text block and configure fallback values",
+      "In AI Chat Editor, request 'personalize the greeting with the recipient's first name'",
+      "Preview the email and verify merge tags render as placeholder text, not raw tags",
+      "Send a test email and verify merge tags resolve with test data or fallback values"
+    ],
+    "expected_bugs": ["UB-012"],
+    "heuristics": ["Error prevention", "Help and documentation"],
+    "evaluation_criteria": "Merge tags insertable in both builders; preview shows placeholder or sample data; test send resolves tags correctly; fallback values work when field is empty."
+  },
+  {
+    "id": "TC-11",
+    "title": "Switch Between AI and Standard Editor",
+    "category": "Editing & Customization",
+    "priority": "P0",
+    "complexity": "medium",
+    "estimated_minutes": 15,
+    "builders": ["nuni", "ai"],
+    "description": "Attempt to switch between the AI Chat Editor and NUNI standard editor mid-workflow. Verify whether content is preserved, lost, or requires re-creation.",
+    "steps": [
+      "Create an email with 5+ blocks in the AI Chat Editor",
+      "Attempt to switch to the NUNI editor (look for toggle, menu option, or URL manipulation)",
+      "Document whether content transfers, is lost, or the switch is blocked entirely",
+      "Attempt the reverse: start in NUNI, try to switch to AI editor"
+    ],
+    "expected_bugs": ["UB-005", "UB-002"],
+    "heuristics": ["User control and freedom", "Flexibility and efficiency of use"],
+    "evaluation_criteria": "A clear toggle or menu option exists to switch builders; content preserved on switch; user warned before any destructive transition."
+  },
+  {
+    "id": "TC-12",
+    "title": "Undo/Redo Deep Test",
+    "category": "Editing & Customization",
+    "priority": "P2",
+    "complexity": "medium",
+    "estimated_minutes": 15,
+    "builders": ["nuni", "ai"],
+    "description": "Test undo/redo reliability across multiple edit types (text changes, block moves, style changes, block deletions). Verify state consistency at each step.",
+    "steps": [
+      "Make 5 sequential edits in NUNI: add block, edit text, change color, move block, delete block",
+      "Undo all 5 edits and verify the canvas returns to original state",
+      "Redo 3 edits and verify intermediate state is correct",
+      "In AI editor, attempt undo after AI-generated changes and document behavior"
+    ],
+    "expected_bugs": ["SE-003"],
+    "heuristics": ["User control and freedom", "Error prevention"],
+    "evaluation_criteria": "Undo/redo works reliably for all edit types; state is consistent at each undo step; no orphaned or corrupted blocks after redo."
+  },
+  {
+    "id": "TC-13",
+    "title": "Mobile Responsiveness Editing",
+    "category": "Editing & Customization",
+    "priority": "P1",
+    "complexity": "medium",
+    "estimated_minutes": 15,
+    "builders": ["nuni", "ai"],
+    "description": "Build a multi-section email, preview on mobile, and test whether mobile-specific edits (hide on mobile, reorder, font scaling) are supported.",
+    "steps": [
+      "Create an email with hero image, 2-column layout, product blocks, and footer",
+      "Switch to mobile preview and screenshot the responsive rendering",
+      "Attempt to hide a section on mobile only (conditional visibility)",
+      "Adjust font sizes for mobile and verify the changes don't affect desktop"
+    ],
+    "expected_bugs": ["DA-006"],
+    "heuristics": ["Flexibility and efficiency of use", "Visibility of system status"],
+    "evaluation_criteria": "Mobile preview accurately reflects email client rendering; mobile-specific edits supported (hide/show, font scale); no layout breakage between desktop and mobile."
+  },
+  {
+    "id": "TC-14",
+    "title": "Image Management Stress Test",
+    "category": "Editing & Customization",
+    "priority": "P2",
+    "complexity": "complex",
+    "estimated_minutes": 25,
+    "builders": ["nuni", "ai"],
+    "description": "Upload 10+ images, place them in various block types (image, image group, image card, image caption), and test Content Studio integration, reordering, and load performance.",
+    "steps": [
+      "Upload 10 images of varying sizes (100KB–5MB) via Content Studio",
+      "Place images in image blocks, image groups, and image caption blocks in NUNI",
+      "Reorder image blocks and verify images stay associated with correct blocks",
+      "In AI editor, request 'add 5 product images' and evaluate how AI handles image sourcing",
+      "Check editor performance with 10+ images loaded (scroll lag, render time)"
+    ],
+    "expected_bugs": ["DA-007", "DA-001"],
+    "heuristics": ["Flexibility and efficiency of use", "Error prevention"],
+    "evaluation_criteria": "10+ images upload without errors; images render in preview; no block-image disassociation on reorder; editor remains responsive."
+  },
+  {
+    "id": "TC-15",
+    "title": "Dynamic Content / Conditional Blocks",
+    "category": "Editing & Customization",
+    "priority": "P1",
+    "complexity": "complex",
+    "estimated_minutes": 20,
+    "builders": ["nuni", "ai"],
+    "description": "Create conditional content blocks that display different content based on audience segment (e.g., VIP vs. new subscriber). Test setup, preview per segment, and rendering.",
+    "steps": [
+      "Create or select two audience segments (e.g., VIP customers, new subscribers)",
+      "In NUNI, add a dynamic content block and configure segment-based conditions",
+      "Preview the email for each segment and verify correct content displays",
+      "In AI editor, request 'show different CTA for VIP vs new subscribers' and evaluate output"
+    ],
+    "expected_bugs": ["DA-002"],
+    "heuristics": ["Flexibility and efficiency of use", "Visibility of system status"],
+    "evaluation_criteria": "Dynamic content block configurable with audience conditions; per-segment preview available; AI understands conditional content concept."
+  },
+  {
+    "id": "TC-16",
+    "title": "Preview Accuracy Across Clients",
+    "category": "Preview & Testing",
+    "priority": "P1",
+    "complexity": "medium",
+    "estimated_minutes": 15,
+    "builders": ["nuni", "ai"],
+    "description": "Build a standard email and compare the in-editor preview (desktop + mobile) against actual rendering in a test send. Identify discrepancies in spacing, fonts, images, and button styling.",
+    "steps": [
+      "Build an email with heading, image, text, button, and footer blocks",
+      "Preview in desktop mode and screenshot",
+      "Preview in mobile mode and screenshot",
+      "Send test email and compare actual rendering to in-editor previews"
+    ],
+    "expected_bugs": ["DA-006"],
+    "heuristics": ["Match between system and real world", "Consistency and standards"],
+    "evaluation_criteria": "In-editor preview matches test send rendering for layout, spacing, and styling; mobile preview reflects actual mobile client behavior."
+  },
+  {
+    "id": "TC-17",
+    "title": "Test Email Send and Verification",
+    "category": "Preview & Testing",
+    "priority": "P0",
+    "complexity": "simple",
+    "estimated_minutes": 10,
+    "builders": ["nuni", "ai"],
+    "description": "Build a simple email, send a test to MC_TEST_EMAIL, and verify delivery, rendering, and link functionality end-to-end.",
+    "steps": [
+      "Build a simple email with heading, paragraph, image, button (with link), and footer",
+      "Click 'Send test email' and enter MC_TEST_EMAIL address",
+      "Verify test email arrives in inbox within 2 minutes",
+      "Open the test email and verify all content renders correctly and links are clickable"
+    ],
+    "expected_bugs": ["UB-003"],
+    "heuristics": ["Visibility of system status", "Error prevention"],
+    "evaluation_criteria": "Test email delivered within 2 minutes; content matches editor; links resolve to correct URLs; images load; unsubscribe footer present."
+  },
+  {
+    "id": "TC-18",
+    "title": "Link Validation Before Send",
+    "category": "Preview & Testing",
+    "priority": "P1",
+    "complexity": "medium",
+    "estimated_minutes": 15,
+    "builders": ["nuni", "ai"],
+    "description": "Add multiple links (valid, broken, and placeholder) to an email and test whether the builder detects broken links before sending.",
+    "steps": [
+      "Add 5 links: 2 valid URLs, 1 intentionally broken URL, 1 mailto, 1 placeholder '#'",
+      "Navigate to the pre-send checklist and look for link validation warnings",
+      "Attempt to send the campaign and document whether broken links trigger a warning",
+      "Fix the broken link and verify the warning clears"
+    ],
+    "expected_bugs": ["UB-007"],
+    "heuristics": ["Error prevention", "Help and documentation"],
+    "evaluation_criteria": "Broken links detected before send with clear error messaging; placeholder links flagged; valid links pass validation; user can fix and revalidate."
+  },
+  {
+    "id": "TC-19",
+    "title": "Accessibility Compliance Check",
+    "category": "Preview & Testing",
+    "priority": "P2",
+    "complexity": "medium",
+    "estimated_minutes": 15,
+    "builders": ["nuni", "ai"],
+    "description": "Build an email with images and evaluate accessibility: alt text prompts, color contrast, heading hierarchy, and ARIA attributes in the editor UI itself.",
+    "steps": [
+      "Add 3 images without alt text and check whether the builder prompts for it",
+      "Verify heading hierarchy (H1 → H2 → H3) is enforceable in the editor",
+      "Check button and link color contrast against WCAG AA standards",
+      "Inspect the editor UI for ARIA roles on interactive elements (progress bars, dialogs)"
+    ],
+    "expected_bugs": ["UB-013", "SE-004"],
+    "heuristics": ["Accessibility", "Error prevention"],
+    "evaluation_criteria": "Builder prompts for image alt text; heading hierarchy enforced or warned; editor UI meets WCAG AA for interactive controls."
+  },
+  {
+    "id": "TC-20",
+    "title": "Full Campaign Launch Flow",
+    "category": "Sending & Publishing",
+    "priority": "P0",
+    "complexity": "complex",
+    "estimated_minutes": 30,
+    "builders": ["nuni", "ai"],
+    "description": "Walk through the complete campaign launch flow from email creation to pre-send checklist. Verify all 5 checklist items (To, From, Subject, Send time, Content) and document friction at each step.",
+    "steps": [
+      "Create a new campaign and configure To (audience/segment), From (name + email), and Subject line",
+      "Design the email content in NUNI and separately in AI builder",
+      "Select send time (immediately vs scheduled) and verify timezone handling",
+      "Complete the pre-send checklist and verify all 5 items show green/complete",
+      "Save as draft (do NOT send) and verify the campaign is ready-to-send state"
+    ],
+    "expected_bugs": ["UB-003", "UB-007"],
+    "heuristics": ["Visibility of system status", "Error prevention"],
+    "evaluation_criteria": "All 5 checklist items completable without confusion; AI builder doesn't create duplicate campaigns; subject line preserved; ready-to-send state clearly indicated."
+  },
+  {
+    "id": "TC-21",
+    "title": "A/B Test Setup for Subject Line",
+    "category": "Sending & Publishing",
+    "priority": "P1",
+    "complexity": "medium",
+    "estimated_minutes": 15,
+    "builders": ["nuni", "ai"],
+    "description": "Configure an A/B test for subject line variants. Verify split configuration, winner criteria, and that both variants preview correctly.",
+    "steps": [
+      "Create a campaign and navigate to A/B test configuration",
+      "Add two subject line variants with different text",
+      "Configure split percentage (e.g., 25% A / 25% B / 50% winner) and winner metric (open rate)",
+      "Preview both variants and verify the correct subject line displays for each"
+    ],
+    "expected_bugs": ["UB-007"],
+    "heuristics": ["Flexibility and efficiency of use", "Help and documentation"],
+    "evaluation_criteria": "A/B test setup is discoverable and completable; split percentages configurable; winner criteria selectable; both variants preview correctly."
+  },
+  {
+    "id": "TC-22",
+    "title": "Resend to Non-Openers Flow",
+    "category": "Sending & Publishing",
+    "priority": "P2",
+    "complexity": "medium",
+    "estimated_minutes": 15,
+    "builders": ["nuni", "ai"],
+    "description": "Locate a previously sent campaign and attempt the 'resend to non-openers' flow. Verify targeting, subject line modification, and content preservation.",
+    "steps": [
+      "Navigate to a previously sent campaign in the campaign list",
+      "Locate the 'Resend to non-openers' option (or replicate campaign)",
+      "Modify the subject line for the resend and verify original content is preserved",
+      "Verify the audience is correctly filtered to non-openers only"
+    ],
+    "expected_bugs": ["UB-008"],
+    "heuristics": ["Recognition rather than recall", "Flexibility and efficiency of use"],
+    "evaluation_criteria": "Resend option discoverable from campaign report; audience automatically filtered to non-openers; original email content preserved; modified subject line saved."
+  },
+  {
+    "id": "TC-23",
+    "title": "Email + Social Post Unified Creation",
+    "category": "Cross-Product Integration",
+    "priority": "P2",
+    "complexity": "medium",
+    "estimated_minutes": 15,
+    "builders": ["nuni", "ai"],
+    "description": "Create an email campaign and a matching social post in the same workflow. Test content consistency, cross-channel linking, and unified publishing.",
+    "steps": [
+      "Create an email campaign with a promotional message and hero image",
+      "Locate the option to create a matching social post from the campaign workflow",
+      "Create the social post and verify content/image consistency with the email",
+      "Document whether social and email can be scheduled together or require separate flows"
+    ],
+    "expected_bugs": ["DA-004"],
+    "heuristics": ["Consistency and standards", "Flexibility and efficiency of use"],
+    "evaluation_criteria": "Social post creation accessible from email workflow; content reusable across channels; images transferable; scheduling linkable or clearly independent."
+  },
+  {
+    "id": "TC-24",
+    "title": "AI Builder + Automation Integration",
+    "category": "Cross-Product Integration",
+    "priority": "P1",
+    "complexity": "complex",
+    "estimated_minutes": 25,
+    "builders": ["nuni", "ai"],
+    "description": "Create an email via the AI Chat Editor and attach it to an automation (welcome series, abandoned cart, etc.). Verify the email renders correctly in the automation context and triggers fire.",
+    "steps": [
+      "Create an email via the AI Chat Editor with a welcome message",
+      "Navigate to Automations and create or select a welcome series automation",
+      "Attach the AI-generated email to the automation trigger step",
+      "Preview the email within the automation context and verify content matches",
+      "Verify the automation can be activated with the attached email"
+    ],
+    "expected_bugs": ["UB-003", "UB-001"],
+    "heuristics": ["Consistency and standards", "Visibility of system status"],
+    "evaluation_criteria": "AI-generated email attachable to automation without duplication; content renders identically in automation preview; trigger configuration preserved."
+  },
+  {
+    "id": "TC-25",
+    "title": "Campaign Performance to Next Campaign Loop",
+    "category": "Cross-Product Integration",
+    "priority": "P2",
+    "complexity": "medium",
+    "estimated_minutes": 15,
+    "builders": ["nuni", "ai"],
+    "description": "Review a sent campaign's performance report and test whether insights inform the next campaign. Evaluate the 'create next campaign' flow and whether AI leverages past performance.",
+    "steps": [
+      "Open a sent campaign's performance report (open rate, click rate, revenue)",
+      "Look for 'Create similar campaign' or 'Improve next campaign' action",
+      "Start a new campaign and check whether AI references past performance data",
+      "Document whether any insights (best subject line, top-clicked links) carry forward"
+    ],
+    "expected_bugs": ["DA-014", "DA-015"],
+    "heuristics": ["Recognition rather than recall", "Flexibility and efficiency of use"],
+    "evaluation_criteria": "Performance report provides actionable next-step recommendations; 'create next' flow pre-populates relevant settings; AI references past campaign data when available."
+  }
+]

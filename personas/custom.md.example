@@ -1,0 +1,40 @@
+# Persona: [Your Persona Name]
+
+**Template name:** `AutoBuilder_[ShortName]_[Purpose]`
+**Archetype:** [Business type / industry]
+**Objective:** [What email are they trying to create]
+
+## Evidence (optional)
+
+- [BigQuery query or data source that informed this persona]
+- [Reference campaign archive URL if available]
+
+## Target layout
+
+1. [Section 1 description]
+2. [Section 2 description]
+3. [Continue for each section...]
+
+## Playbook steps
+
+| step_id | Stage | Builder | Action | Expected |
+|---------|-------|---------|--------|----------|
+| custom_00_entry | 1 | both | Navigate to email creation | Builder accessible |
+| custom_01_template | 2 | nuni | [Template selection action] | [Expected result] |
+| custom_01_prompt | 2 | ai | [AI prompt action] | [Expected result] |
+| custom_02_[block] | 3 | nuni | [Block insertion action] | [Expected result] |
+| [Add more steps as needed] | | | | |
+| custom_XX_preview | 7 | both | Preview desktop/mobile | Renders correctly |
+| custom_XX_save | 10 | both | Save as draft | Draft saved |
+
+## Content stubs
+
+- **Subject:** [Email subject line]
+- **Preview text:** [Preview text]
+- [Add content stubs for each major section]
+
+## Watch-for
+
+- [Known friction points relevant to this persona]
+- [Blocks that might not be available or work as expected]
+- [AI-specific issues to probe]

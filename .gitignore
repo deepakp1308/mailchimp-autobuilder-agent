@@ -1,0 +1,8 @@
+.env
+findings/*.jsonl
+screenshots/
+!screenshots/.gitkeep
+!findings/.gitkeep
+__pycache__/
+*.pyc
+.DS_Store

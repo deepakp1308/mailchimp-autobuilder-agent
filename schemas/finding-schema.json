@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/deepakp1308/mailchimp-autobuilder-agent/schemas/finding-schema.json",
+  "title": "AutoBuilder Finding",
+  "type": "object",
+  "required": [
+    "run_id",
+    "builder",
+    "persona",
+    "step_id",
+    "stage",
+    "status",
+    "title",
+    "observed",
+    "expected",
+    "severity",
+    "evidence"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "description": "ISO date or UUID for this audit run" },
+    "builder": { "enum": ["nuni", "ai", "both"], "description": "Which builder was tested" },
+    "persona": { "enum": ["ecommerce", "newsletter", "proserv", "setup"] },
+    "step_id": { "type": "string", "description": "Step ID from persona playbook" },
+    "stage": { "type": "integer", "minimum": 1, "maximum": 10, "description": "1-10 email builder stage" },
+    "status": { "enum": ["pass", "fail", "blocked"] },
+    "title": { "type": "string" },
+    "observed": { "type": "string" },
+    "expected": { "type": "string" },
+    "severity": { "enum": ["P0", "P1", "P2", "P3", "—"] },
+    "testcase_id": { "type": "string", "description": "Optional TestJam TC-01 through TC-25" },
+    "block_type": { "type": "string", "description": "Content block being tested (heading, image, product, etc.)" },
+    "symptom_hash": { "type": "string" },
+    "engineering_lane": {
+      "enum": [
+        "nuni_editor",
+        "ai_chat_editor",
+        "template_catalog",
+        "campaign_setup",
+        "preview_render",
+        "content_studio",
+        "brand_kit",
+        "integrations",
+        "unknown"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["timestamp"],
+      "properties": {
+        "url": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "screenshot": { "type": "string", "description": "Relative path to screenshot file" }
+      }
+    },
+    "fix_proposal": {
+      "type": "object",
+      "properties": {
+        "problem": { "type": "string" },
+        "repro_steps": { "type": "array", "items": { "type": "string" } },
+        "root_cause_hypothesis": { "type": "string" },
+        "proposed_fix": { "type": "string" },
+        "validation": { "type": "string" },
+        "effort": { "enum": ["S", "M", "L"] },
+        "confidence": { "enum": ["H", "M", "L"] }
+      }
+    }
+  },
+  "additionalProperties": true
+}
