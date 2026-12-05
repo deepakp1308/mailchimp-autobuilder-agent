@@ -1,5 +1,46 @@
 # Mailchimp AutoBuilder Agent
 
+<!-- pm-agent-operating-guide:start -->
+## How product teams compare email-building workflows
+
+The [AutoBuilder skill](.cursor/skills/autobuilder/SKILL.md) gives a browser-capable agent a persona, a target email, and a ten-stage observation protocol. A PM chooses the target jobs and task mix. Design or research independently reviews the screenshots. The editor teams decide which defects to reproduce and whether a design change warrants a customer test.
+
+| Problem and criticality | Design response | Decision supported |
+|---|---|---|
+| A draft can look complete while the path to produce it is undiscoverable. | Follow a [newsletter persona](personas/newsletter.md) or another supplied playbook from entry through save, recording which step becomes difficult. | Decide where navigation or guidance needs a focused prototype. |
+| A visual editor and conversational builder can appear equivalent because they were tested on different tasks. | Pick applicable cases from the [TestJam registry](testcases/tc-registry.json), use matching target content, and keep builder, persona and step IDs on each observation. | Compare like-for-like completion and failure severity before allocating engineering work. |
+| A high-impact defect can disappear inside an average pass rate. | Capture expected behavior, observed behavior, evidence, and severity in the [finding schema](schemas/finding-schema.json). The scoring script also reports a severity-weighted burden. | Prioritize a reproducible content mismatch over cosmetic polish. |
+| Retesting an editor release can consume more time than the original review. | Reuse the same task inputs and record new results in a distinct JSONL run. | Measure changes since the last build and decide which scenarios need further testing. |
+
+### Architecture and run boundary
+
+1. A browser-capable host interprets the skill and performs the UI actions. The repo provides persona and test instructions. The three Python scripts handle logging, scoring, and report rendering.
+2. After each meaningful interaction, verify the resulting UI state, capture a screenshot, and invoke [the append script](scripts/append_finding.py). It adds a timestamp when needed. Validate findings separately against the JSON schema.
+3. Pass the same run file explicitly to [the comparison](scripts/compare_builders.py) and [HTML renderer](scripts/build_report.py). The comparison counts passes, failures and blocked steps per builder, then totals issue weights. An observation labeled `both` contributes to each builder.
+4. Pair like tasks when interpreting scores. Small samples or different task mixes cannot establish builder superiority. A scoped test workspace is required to check draft persistence, genuine model generation, responsive delivery, or account-specific behavior.
+
+On December 5, 2026, OpenAI Codex followed the skill’s audit protocol in headless Chromium using the [offline editor storyboard](https://github.com/deepakp1308/klaviyo-flows-competitive-analysis/blob/6df60a8869eee8c06c935c7f77b4292512f2ae0c/freddie-deepak-phase1-prototype/index.html). Two visual-editor and three AI-editor scene transitions reached their expected visible states. Five findings passed schema validation, five screenshots were captured, and both comparison and report rendering completed. The storyboard simulates image reconstruction. These outcomes verify the audit pipeline on a prototype. Production parity, model output quality, and completion by actual customers remain unmeasured.
+
+### Measuring value
+
+Before an editor change, record baseline time to prepare and execute the same tasks manually, including evidence review. On the candidate build, compare minutes per reviewed task, reproducible defects per attempted task, and time from discovery to a verified fix. Run matched tasks with target customers to estimate unassisted completion and content fidelity. Track how many competing concepts the team can test within one planning cycle. Assess any launch-speed or adoption gain separately using release lead time and the eligible-customer denominator.
+
+### Verification record · December 5, 2026
+
+**Run date** December 5, 2026. **Operator** OpenAI Codex using local Playwright Chromium at a 1440 × 950 viewport. **Skill revision** `e07d161f6b8df64343de0362efdcbe1e7b8d20f8`. **Input** The [published Phase 1 editor storyboard](https://github.com/deepakp1308/klaviyo-flows-competitive-analysis/blob/6df60a8869eee8c06c935c7f77b4292512f2ae0c/freddie-deepak-phase1-prototype/index.html) opened locally. All HTTP and HTTPS page requests were blocked.
+
+Codex followed the stored [browser audit and finding protocol](https://github.com/deepakp1308/mailchimp-autobuilder-agent/blob/e07d161f6b8df64343de0362efdcbe1e7b8d20f8/.cursor/skills/autobuilder/SKILL.md). It selected a newsletter editing task, mapped visual and conversational surfaces to the two schema labels, chose five meaningful clicks, specified the next expected visible scene, checked the displayed result and location hash after each click, and recorded observations and screenshots. No model call was made by the storyboard. The repository's unmodified writers and scoring scripts processed the resulting evidence.
+
+| Path | Clicks with independently checked visible end states | Outcome |
+|---|---|---|
+| Visual-editor prototype | Select hero image `s01-1 → s01-2`, then open image controls `s01-2 → s01-3` | Two of two transitions passed |
+| AI-editor prototype | Attach prototype asset `s04-1 → s04-2`, review reconstruction `s04-2 → s04-3`, then open the editable email `s04-3 → s04-4` | Three of three transitions passed |
+
+All five JSONL findings validated against the repo schema. All five screenshot files existed. Both `scripts/compare_builders.py` and `scripts/build_report.py` exited successfully. The run file SHA-256 was `90c50d8d11dcbd7b7301556badf12874cf3f2766381dcd0381d72c1d52b1d79c`; the HTML report SHA-256 was `af4c1cde7c5e2633d760d061dd8ffe6ad0e6c85abeaee297e13f0adc3b93b9c2`.
+
+**Interpretation** The branch names identify prototype modes. Each task was deliberately chosen from a supported storyboard interaction. Different tasks, small denominators and scripted responses prevent a comparison of customer outcomes across the production editors. The live account workflow, generation quality, delivery, full TestJam suite and actual customer accessibility or usability remain unverified.
+<!-- pm-agent-operating-guide:end -->
+
 Automated UX audit agent for Mailchimp email builders. Uses Cursor's browser MCP to replicate real customer email patterns in both the **NUNI (standard drag-and-drop) editor** and the **AI Chat Builder**, documenting every friction, bug, barrier, and usability issue with screenshots and structured JSONL findings.
 
 ## Purpose
